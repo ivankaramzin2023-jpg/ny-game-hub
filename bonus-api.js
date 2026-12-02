@@ -79,25 +79,32 @@
         });
     }
 
-    function exitGame(hubUrl = '../../index.html') {
+    function exitGame() {
         const tg = window.Telegram && window.Telegram.WebApp;
         const isRealTelegram = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
 
         if (isRealTelegram && typeof tg.close === 'function') {
             try {
                 tg.close();
+                return;
             } catch (err) {
                 console.warn('Telegram WebApp close error:', err);
             }
         }
 
-        const params = new URLSearchParams(window.location.search);
-        params.set('screen', 'select');
-        const targetUrl = `${hubUrl}?${params.toString()}`;
+        try {
+            window.open('', '_self');
+            window.close();
+        } catch (err) {
+            console.warn('window.close() error:', err);
+        }
 
         setTimeout(() => {
-            window.location.href = targetUrl;
-        }, isRealTelegram ? 300 : 0);
+            const plate = document.querySelector('.final-plate-content, .exit-plate-content');
+            if (plate) {
+                plate.innerHTML = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:10px;"><h2 style="font-family:\'Suisse Intl\',Rubik,sans-serif;font-weight:700;color:#0b4d96;font-size:20px;margin-bottom:8px;">Игра завершена!</h2><p style="font-family:\'Suisse Intl\',Rubik,sans-serif;color:#335d8a;font-size:13.5px;line-height:1.4;margin:0;">Спасибо за участие в новогодней игре.<br>Вы можете закрыть эту вкладку.</p></div>';
+            }
+        }, 200);
     }
 
     if (document.readyState === 'loading') {
