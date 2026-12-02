@@ -1053,27 +1053,11 @@
             // Кнопка "ВЫЙТИ" на финальном экране
             if (this.dom.btnFinalExit) {
                 this.dom.btnFinalExit.addEventListener('click', () => {
-                    // 1. Попытка закрыть в Telegram WebApp
-                    if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.close === 'function') {
-                        window.Telegram.WebApp.close();
+                    if (window.LB_BONUS_API) {
+                        window.LB_BONUS_API.exitGame('../../index.html');
                         return;
                     }
-
-                    // 2. Попытка закрыть окно / вкладку браузера
-                    window.close();
-
-                    // 3. Красивый экран завершения, если браузер заблокировал прямой вызов window.close()
-                    setTimeout(() => {
-                        const plateContent = document.querySelector('.final-plate-content');
-                        if (plateContent) {
-                            plateContent.innerHTML = `
-                                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:10px;">
-                                    <h2 style="font-family:'Suisse Intl',Rubik,sans-serif;font-weight:700;color:#0b4d96;font-size:20px;margin-bottom:8px;">Игра завершена!</h2>
-                                    <p style="font-family:'Suisse Intl',Rubik,sans-serif;color:#335d8a;font-size:13.5px;line-height:1.4;margin:0;">Спасибо за участие в новогодней игре.<br>Вы можете безопасно закрыть эту страницу.</p>
-                                </div>
-                            `;
-                        }
-                    }, 250);
+                    window.location.href = '../../index.html?screen=select';
                 });
             }
 

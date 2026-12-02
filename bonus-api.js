@@ -79,6 +79,27 @@
         });
     }
 
+    function exitGame(hubUrl = '../../index.html') {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        const isRealTelegram = Boolean(tg && (tg.initData || (tg.platform && tg.platform !== 'unknown')));
+
+        if (isRealTelegram && typeof tg.close === 'function') {
+            try {
+                tg.close();
+            } catch (err) {
+                console.warn('Telegram WebApp close error:', err);
+            }
+        }
+
+        const params = new URLSearchParams(window.location.search);
+        params.set('screen', 'select');
+        const targetUrl = `${hubUrl}?${params.toString()}`;
+
+        setTimeout(() => {
+            window.location.href = targetUrl;
+        }, isRealTelegram ? 300 : 0);
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initAlertModal);
     } else {
@@ -88,6 +109,7 @@
     window.LB_BONUS_API = {
         getTelegramId: parseTelegramIdFromUrl,
         buildPayload,
-        sendResult
+        sendResult,
+        exitGame
     };
 })();

@@ -1465,29 +1465,11 @@ class Match3Game {
     }
 
     closeApp() {
-        // 1. Telegram WebApp Close
-        try {
-            if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.close === 'function') {
-                window.Telegram.WebApp.close();
-                return;
-            }
-        } catch (e) {
-            console.warn('Telegram WebApp close error:', e);
+        if (window.LB_BONUS_API) {
+            window.LB_BONUS_API.exitGame('../../index.html');
+            return;
         }
-
-        // 2. Standard browser close
-        try {
-            window.close();
-        } catch (e) {
-            console.warn('window.close() failed:', e);
-        }
-
-        // 3. Fallback for non-script opened tabs
-        setTimeout(() => {
-            try {
-                window.location.href = 'about:blank';
-            } catch (e) {}
-        }, 150);
+        window.location.href = '../../index.html?screen=select';
     }
 
     /* -------------------------------------------------------------
