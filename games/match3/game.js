@@ -1633,11 +1633,24 @@ class Match3Game {
 
         // Screen 4: Results screen buttons 
         if (this.btnClaimBonus) {
-            const handleClaim = (e) => {
+            const handleClaim = async (e) => {
                 if (e) {
                     try { e.preventDefault(); } catch(err) {}
                     try { e.stopPropagation(); } catch(err) {}
                 }
+                if (this.isClaimingBonus) return;
+                this.isClaimingBonus = true;
+                this.btnClaimBonus.disabled = true;
+
+                try {
+                    if (window.LB_BONUS_API) {
+                        await window.LB_BONUS_API.sendResult(this.bestScore);
+                    }
+                } finally {
+                    this.isClaimingBonus = false;
+                    this.btnClaimBonus.disabled = false;
+                }
+
                 this.showExitScreen();
             };
             this.btnClaimBonus.onclick = handleClaim;

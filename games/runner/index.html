@@ -9,6 +9,7 @@
     <meta name="theme-color" content="#7bb5e8">
     <title>Новогодняя Игра — Полет Деда Мороза на воке</title>
     <link rel="stylesheet" href="style.css?v=5.3.0">
+    <link rel="stylesheet" href="../../bonus-alert.css?v=1.0.0">
     <!-- Non-blocking high performance font loading (instant page load on mobile) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -78,6 +79,14 @@
                     <button id="playBtn" class="cover-play-btn" type="button" aria-label="ИГРАТЬ">
                         <img src="assets/cover_btn_play.webp?v=3.4.0" class="cover-play-btn-img" alt="ИГРАТЬ">
                     </button>
+                </div>
+            </div>
+
+            <!-- Аккуратный алерт, если telegram_id не передан в URL -->
+            <div id="tgIdAlertModal" class="tg-alert-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="tgIdAlertText">
+                <div class="tg-alert-card">
+                    <p id="tgIdAlertText" class="tg-alert-text">ID пользователя не найден, бонусы не могут быть начислены, перезапустите игру</p>
+                    <button id="tgIdAlertCloseBtn" class="tg-alert-btn" type="button">ПОНЯТНО</button>
                 </div>
             </div>
         </div>
@@ -210,6 +219,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="game.js?v=5.3.0"></script>
+    <script src="../../bonus-api.js?v=1.0.0"></script>
+    <script src="game.js?v=5.3.1"></script>
 </body>
 </html>

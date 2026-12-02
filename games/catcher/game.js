@@ -1019,9 +1019,22 @@
                 });
             }
 
-            // Кнопка "ЗАБРАТЬ БОНУСЫ" -> переход на финальный экран "СПАСИБО ЗА ВИЗИТ!"
+            // Кнопка "ЗАБРАТЬ БОНУСЫ" -> отправка баллов по API и переход на финальный экран "СПАСИБО ЗА ВИЗИТ!"
             if (this.dom.btnClaimBonus) {
-                this.dom.btnClaimBonus.addEventListener('click', () => {
+                this.dom.btnClaimBonus.addEventListener('click', async () => {
+                    if (this.isClaimingBonus) return;
+                    this.isClaimingBonus = true;
+                    this.dom.btnClaimBonus.disabled = true;
+
+                    try {
+                        if (window.LB_BONUS_API) {
+                            await window.LB_BONUS_API.sendResult(this.bestScore);
+                        }
+                    } finally {
+                        this.isClaimingBonus = false;
+                        this.dom.btnClaimBonus.disabled = false;
+                    }
+
                     if (this.confettiSystem) {
                         this.confettiSystem.stop();
                     }

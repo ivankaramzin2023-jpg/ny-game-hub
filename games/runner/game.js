@@ -734,8 +734,22 @@ class Game {
 
 
 
-        // 5. Button "ЗАБРАТЬ БОНУСЫ" on Result Screen -> переход на финальный экран "СПАСИБО ЗА ВИЗИТ!"
-        attachButton('btnClaimBonus', () => {
+        // 5. Button "ЗАБРАТЬ БОНУСЫ" on Result Screen -> отправка баллов по API и переход на финальный экран "СПАСИБО ЗА ВИЗИТ!"
+        attachButton('btnClaimBonus', async () => {
+            if (this.isClaimingBonus) return;
+            this.isClaimingBonus = true;
+            const claimBtn = document.getElementById('btnClaimBonus');
+            if (claimBtn) claimBtn.disabled = true;
+
+            try {
+                if (window.LB_BONUS_API) {
+                    await window.LB_BONUS_API.sendResult(this.bestScore);
+                }
+            } finally {
+                this.isClaimingBonus = false;
+                if (claimBtn) claimBtn.disabled = false;
+            }
+
             document.getElementById('resultScreen')?.classList.add('hidden');
             document.getElementById('finalScreen')?.classList.remove('hidden');
         });

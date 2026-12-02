@@ -47,6 +47,7 @@
         })();
     </script>
     <link rel="stylesheet" href="style.css?v=5.2.0">
+    <link rel="stylesheet" href="../../bonus-alert.css?v=1.0.0">
     <link rel="preload" as="image" href="assets/header_rules.png?v=5.1.0">
     <link rel="preload" as="image" href="assets/header_result.png?v=5.2.0">
     <link rel="preload" as="image" href="assets/header_exit.png?v=5.1.0">
@@ -126,6 +127,14 @@
                     <button id="playBtn" class="cover-play-btn" type="button" aria-label="ИГРАТЬ">
                         <img src="assets/cover_btn_play.webp" class="cover-btn-play-img" alt="ИГРАТЬ">
                     </button>
+                </div>
+            </div>
+
+            <!-- Аккуратный алерт, если telegram_id не передан в URL -->
+            <div id="tgIdAlertModal" class="tg-alert-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="tgIdAlertText">
+                <div class="tg-alert-card">
+                    <p id="tgIdAlertText" class="tg-alert-text">ID пользователя не найден, бонусы не могут быть начислены, перезапустите игру</p>
+                    <button id="tgIdAlertCloseBtn" class="tg-alert-btn" type="button">ПОНЯТНО</button>
                 </div>
             </div>
         </div>
@@ -241,6 +250,7 @@
         </div>
     </div>
 
-    <script src="game.js?v=5.2.0"></script>
+    <script src="../../bonus-api.js?v=1.0.0"></script>
+    <script src="game.js?v=5.2.1"></script>
 </body>
 </html>

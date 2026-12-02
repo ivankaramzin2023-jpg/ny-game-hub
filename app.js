@@ -14,6 +14,33 @@
     const gameContainer = document.getElementById('gameContainer');
     const snowCanvas = document.getElementById('snowCanvas');
     const snowCtx = snowCanvas.getContext('2d');
+    const tgIdAlertModal = document.getElementById('tgIdAlertModal');
+    const tgIdAlertCloseBtn = document.getElementById('tgIdAlertCloseBtn');
+
+    function parseTelegramIdFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get('telegram_id');
+        if (!raw) return null;
+        const trimmed = raw.trim();
+        if (!/^\d+$/.test(trimmed)) return null;
+        const num = Number(trimmed);
+        return Number.isSafeInteger(num) && num > 0 ? num : null;
+    }
+
+    const telegramId = parseTelegramIdFromUrl();
+    if (!telegramId && tgIdAlertModal) {
+        tgIdAlertModal.classList.remove('hidden');
+    }
+    if (tgIdAlertCloseBtn && tgIdAlertModal) {
+        tgIdAlertCloseBtn.addEventListener('click', () => {
+            tgIdAlertModal.classList.add('hidden');
+        });
+        tgIdAlertModal.addEventListener('click', (e) => {
+            if (e.target === tgIdAlertModal) {
+                tgIdAlertModal.classList.add('hidden');
+            }
+        });
+    }
 
     function updateViewportHeight() {
         document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
@@ -28,7 +55,8 @@
     function launchGame(gameKey) {
         const url = GAMES[gameKey];
         if (!url) return;
-        window.location.href = url;
+        const query = window.location.search || '';
+        window.location.href = `${url}${query}`;
     }
 
     // Навигация

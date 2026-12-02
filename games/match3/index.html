@@ -25,6 +25,7 @@
         })();
     </script>
     <link rel="stylesheet" href="style.css?v=3.0.1">
+    <link rel="stylesheet" href="../../bonus-alert.css?v=1.0.0">
     <!-- Non-blocking Google Fonts loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,6 +113,14 @@
                     <button id="playBtn" class="cover-play-btn-graphic" type="button" aria-label="ИГРАТЬ">
                         <img src="assets/btn_play.webp?v=1.9.6" class="cover-play-btn-img" alt="ИГРАТЬ">
                     </button>
+                </div>
+            </div>
+
+            <!-- Аккуратный алерт, если telegram_id не передан в URL -->
+            <div id="tgIdAlertModal" class="tg-alert-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="tgIdAlertText">
+                <div class="tg-alert-card">
+                    <p id="tgIdAlertText" class="tg-alert-text">ID пользователя не найден, бонусы не могут быть начислены, перезапустите игру</p>
+                    <button id="tgIdAlertCloseBtn" class="tg-alert-btn" type="button">ПОНЯТНО</button>
                 </div>
             </div>
         </div>
@@ -237,6 +246,7 @@
     </div>
 
     <!-- Game Engine -->
-    <script src="game.js?v=3.0.0"></script>
+    <script src="../../bonus-api.js?v=1.0.0"></script>
+    <script src="game.js?v=3.0.2"></script>
 </body>
 </html>
