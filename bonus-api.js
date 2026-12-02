@@ -22,7 +22,7 @@
             content: {
                 type: 'NODE',
                 node: {
-                    name: 'Уровень 2 Начислили бонусы'
+                    name: 'Уровень 4 Начислили бонусы'
                 },
                 get_params: {
                     ball_2027: String(scoreValue)
